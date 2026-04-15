@@ -26,6 +26,8 @@ begin
 end;
 $$ language plpgsql;
 
-create trigger if not exists suggestions_updated_at
+drop trigger if exists suggestions_updated_at on company_suggestions;
+
+create trigger suggestions_updated_at
   before update on company_suggestions
   for each row execute function update_updated_at();
